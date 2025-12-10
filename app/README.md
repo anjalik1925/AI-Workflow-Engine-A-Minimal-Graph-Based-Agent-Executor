@@ -52,47 +52,44 @@ POST	/graph/run	Execute a workflow graph
 GET	/graph/state/{run_id}	Get live/final execution state
 📂 Project Structure
 ai-workflow-engine/
-│
-├── app/
-│   ├── main.py
-│   ├── api/
-│   │   └── graph_routes.py
-│   ├── engine/
-│   │   ├── graph_engine.py
-│   │   ├── tool_registry.py
-│   │   └── workflow_state.py
-│   ├── workflows/
-│   │   └── code_review.py
-│   ├── models/
-│   │   └── graph_models.py
-│   ├── db/
-│   │   └── memory_store.py
-│
-├── tests/
-│   └── test_code_review.py
-│
-├── README.md
-└── requirements.txt
+extract
 
-🤖 Example Workflow: Code Review Mini-Agent
-Workflow Diagram
- ┌────────────┐
- │  extract   │
- └─────┬──────┘
-       ▼
- ┌────────────┐
- │ complexity │
- └─────┬──────┘
-       ▼
- ┌────────────┐
- │   issues   │
- └─────┬──────┘
-       ▼
- ┌───────────────┐
- │  suggest      │
- └─────┬─────────┘
-       │ if quality_score < 80
-       └───────► loop back to issues
+Extract all function definitions from the code.
+
+complexity
+
+Calculate complexity metrics for each function.
+
+issues
+
+Detect basic issues such as TODO/FIXME and long lines.
+
+suggest
+
+Generate improvement suggestions.
+
+Compute a quality score.
+
+Loop Condition
+
+If:
+
+quality_score < 80
+
+
+then the workflow loops back to the issues node.
+
+Otherwise, workflow completes.
+
+Workflow Logic in Simple Flow Format
+extract  
+   ↓  
+complexity  
+   ↓  
+issues  
+   ↓  
+suggest  
+   ↺ (if quality_score < 80 → go back to issues)
 
 What Each Node Does
 Node	Task
